@@ -610,55 +610,56 @@
             align-items: center;
             gap: 5px;
         }
+        
+        /* Bestseller Grid - Adjusted for LARGER size */
         .bestseller-grid {
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 15px;
+            grid-template-columns: repeat(5, 1fr); /* Changed from 7 to 5 for larger cards */
+            gap: 20px;
         }
-        @media (max-width: 1400px) { .bestseller-grid { grid-template-columns: repeat(6, 1fr); } }
-        @media (max-width: 1200px) { .bestseller-grid { grid-template-columns: repeat(5, 1fr); } }
-        @media (max-width: 992px) { .bestseller-grid { grid-template-columns: repeat(4, 1fr); } }
-        @media (max-width: 768px) { .bestseller-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+        @media (max-width: 1200px) { .bestseller-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 992px) { .bestseller-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) { .bestseller-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; } }
         @media (max-width: 540px) { .bestseller-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
         .bestseller-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 16px; /* Slightly larger radius */
             overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             transition: var(--transition);
             border: 1px solid #f0f0f0;
             position: relative;
             cursor: pointer;
         }
         .bestseller-card:hover { 
-            transform: translateY(-5px); 
-            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.2);
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.25);
         }
         .bestseller-card .prod-img-box {
-            padding-top: 75%;
+            padding-top: 80%; /* Slightly taller aspect ratio */
         }
         .bestseller-card .prod-info {
-            padding: 10px;
+            padding: 15px;
             text-align: center;
         }
         .bestseller-card .prod-info h4 {
-            font-size: 0.8rem;
+            font-size: 1rem; /* Increased font size */
             color: var(--dark);
-            margin-bottom: 4px;
+            margin-bottom: 8px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .bestseller-card .prod-info .price {
             color: var(--primary);
-            font-weight: 600;
-            font-size: 0.9rem;
+            font-weight: 700;
+            font-size: 1.1rem; /* Increased font size */
         }
         .bestseller-card .prod-info .sold-count {
             color: #999;
-            font-size: 0.7rem;
-            margin-top: 3px;
+            font-size: 0.8rem; /* Increased font size */
+            margin-top: 5px;
         }
 
         .hist-search-box { margin-bottom: 15px; }
@@ -1107,15 +1108,14 @@
         import { getDatabase, ref, set, push, onValue, get, update, remove, increment } from "firebase/database";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyDE12sh8s5b1Ni7DAOMsZEZP6VdCmVUPCE",
-            authDomain: "dotfighr.firebaseapp.com",
-            databaseURL: "https://dotfighr-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "dotfighr",
-            storageBucket: "dotfighr.firebasestorage.app",
-            messagingSenderId: "443579973729",
-            appId: "1:443579973729:web:db56ac80cbb7fc8d046a20"
-        };
-
+  apiKey: "AIzaSyAYOjGTrQ_WqT7FXxaRDCa52bQDAyeczCo",
+  authDomain: "loga-51c36.firebaseapp.com",
+  databaseURL: "https://loga-51c36-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "loga-51c36",
+  storageBucket: "loga-51c36.firebasestorage.app",
+  messagingSenderId: "623580564357",
+  appId: "1:623580564357:web:3207af9bc79265a3bf12ec"
+};
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
@@ -1129,7 +1129,7 @@
         let allTopupHistory = {};
         let pendingCount = 0;
 
-        const SUPER_ADMIN = "humto";
+        const SUPER_ADMIN = "jadi59";
         const ITEMS_PER_PAGE = 5;
         const ANNOUNCEMENT_KEY = 'announcementDismissedTime';
 
@@ -1295,7 +1295,7 @@
             
             const sorted = Object.entries(productSalesCount)
                 .sort((a, b) => b[1] - a[1])
-                .slice(0, 7);
+                .slice(0, 5); // Changed from 7 to 5 to match grid columns
             
             if (sorted.length === 0) {
                 grid.innerHTML = '<p style="text-align:center; color:#999; grid-column: 1/-1; padding: 30px;">ยังไม่มีข้อมูลการขาย</p>';
@@ -1964,17 +1964,23 @@
 
             try {
                 if(mode === 'reg') {
-                    const u = await createUserWithEmailAndPassword(auth, email, pass);
-                    await set(ref(db, `users/${u.user.uid}`), { 
-                        username: user, 
-                        credit: 0, 
-                        role: 'member', 
-                        password: pass,
-                        registeredAt: new Date().toLocaleString(),
-                        lastIp: 'N/A' // IP needs backend, using placeholder
-                    });
-                    showLivelySuccess('สมัครสมาชิกสำเร็จ!');
-                } else {
+    const u = await createUserWithEmailAndPassword(auth, email, pass);
+    await set(ref(db, `users/${u.user.uid}`), { 
+        username: user, 
+        credit: 0, 
+        role: 'member', 
+        password: pass,
+        registeredAt: new Date().toLocaleString(),
+        lastIp: 'N/A'
+    });
+
+    showLivelySuccess('สมัครสมาชิกสำเร็จ!');
+
+    setTimeout(() => {
+        location.reload();
+    }, 1000);
+
+} else {
                     await signInWithEmailAndPassword(auth, email, pass);
                     showLivelySuccess('เข้าสู่ระบบแล้ว');
                 }
@@ -2540,6 +2546,35 @@
         syncStore();
         startBanner();
 
-    </script>
+    <body>
+
+<h1>สินค้า</h1>
+
+<div id="grid"></div>
+
+<script>
+fetch("https://3cb916d3-8881-49e9-b5af-e016e817f599-00-eybkay35zx30.spock.replit.dev/products")
+  .then(res => res.json())
+  .then(data => {
+    console.log("DATA:", data);
+
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    Object.keys(data).forEach(key => {
+      const p = data[key];
+
+      grid.innerHTML += `
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+          <img src="${p.url}" width="120"><br>
+          <h3>${p.name}</h3>
+          <p>ราคา: ${p.price}</p>
+          <p>ประเภท: ${p.type}</p>
+        </div>
+      `;
+    });
+  });
+</script>
+
 </body>
 </html>
